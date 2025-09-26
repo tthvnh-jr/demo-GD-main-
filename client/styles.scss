@@ -1,0 +1,64 @@
+/* Basic SCSS reset and theme */
+$primary: #16a34a;
+$accent: #f59e0b;
+$bg: #ffffff;
+$text: #111827;
+$muted: #6b7280;
+$border: #e5e7eb;
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; color: $text; background: $bg; }
+
+a { color: $primary; text-decoration: none; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
+.header { position: sticky; top: 0; background: rgba($bg, .9); backdrop-filter: blur(6px); border-bottom: 1px solid $border; z-index: 50; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.brand-badge { width: 32px; height: 32px; display: grid; place-items: center; background: $primary; color: white; border-radius: 6px; }
+.nav { display: flex; align-items: center; gap: 8px; }
+
+.footer { border-top: 1px solid $border; }
+.footer-inner { display: flex; gap: 16px; align-items: center; justify-content: space-between; padding: 24px 0; color: $muted; font-size: 14px; flex-wrap: wrap; }
+
+main { min-height: calc(100dvh - 8rem); }
+
+/* UI primitives */
+.button { appearance: none; border: 1px solid $border; background: white; color: $text; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+.button.primary { background: $primary; color: white; border-color: $primary; }
+.button.ghost { background: transparent; border-color: transparent; color: $text; }
+.button.warn { background: #ef4444; color: white; border-color: #ef4444; }
+.button.accent { background: $accent; color: white; border-color: $accent; }
+.button.sm { padding: 6px 10px; font-size: 12px; }
+
+.input { width: 100%; border: 1px solid $border; border-radius: 8px; padding: 8px 10px; }
+.select { width: 100%; border: 1px solid $border; border-radius: 8px; padding: 8px 10px; background: white; }
+.label { font-size: 12px; color: $muted; display: block; margin-bottom: 4px; }
+
+.card { border: 1px solid $border; border-radius: 12px; background: white; overflow: hidden; }
+.card-header { padding: 12px 16px; border-bottom: 1px solid $border; font-weight: 700; }
+.card-content { padding: 16px; }
+
+.grid { display: grid; gap: 16px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.badge { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f3f4f6; color: #111827; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th, .table td { padding: 8px; border-top: 1px solid $border; text-align: left; }
+
+/* Sidebar layout */
+.sidebar-layout { display: grid; gap: 24px; grid-template-columns: 260px 1fr; }
+.sidebar { border: 1px solid $border; border-radius: 12px; background: white; }
+.sidebar nav button { width: 100%; text-align: left; padding: 10px 12px; border: 0; background: transparent; border-bottom: 1px solid $border; cursor: pointer; }
+.sidebar nav button.active { background: #f9fafb; font-weight: 600; }
+
+/* Helpers */
+.mt-2 { margin-top: 8px; } .mt-4 { margin-top: 16px; } .mt-6 { margin-top: 24px; } .mt-10 { margin-top: 40px; }
+.flex { display: flex; } .items-center { align-items: center; } .justify-between { justify-content: space-between; } .gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; } .wrap { flex-wrap: wrap; }
+.text-center { text-align: center; } .text-sm { font-size: 14px; } .text-muted { color: $muted; } .font-medium { font-weight: 600; } .font-bold { font-weight: 700; }
+.border { border: 1px solid $border; } .rounded { border-radius: 8px; }
+img { max-width: 100%; display: block; }
